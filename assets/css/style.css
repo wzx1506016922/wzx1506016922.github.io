@@ -1200,12 +1200,12 @@ html[data-theme="burnish"] .article-callout a { color: var(--cyan); }
     padding: 4pt 7pt;
     font-size: 7.7pt;
     line-height: 1.4;
-    margin-bottom: 6pt;
+    margin-bottom: 5pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .ps-sec { margin-bottom: 6.5pt; }
+  .ps-sec { margin-bottom: 5.5pt; }
   .ps-sec h2 { font-size: 9.8pt; color: #1d4e89; margin: 0 0 3pt; padding-bottom: 1.5pt; border-bottom: 1pt solid #1d4e89; }
   .ps-item-head { display: flex; justify-content: space-between; font-weight: 800; font-size: 8.8pt; margin-top: 2.5pt; }
   .ps-item-head span:last-child { color: #6b7280; font-size: 8pt; }
