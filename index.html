@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="freeze">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff176b">
+  <title>王照鑫 · 游戏策划作品集（玩法 / 系统）</title>
+  <meta name="description" content="王照鑫 - 游戏策划（玩法策划 / 系统策划）求职简历、B站攻略创作、游戏设计拆解随笔与可玩原型">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<canvas class="flame-bg-canvas" id="flameBgCanvas" aria-hidden="true"></canvas>
+<canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+<div class="scroll-bar" aria-hidden="true"><div class="scroll-bar__fill" id="scrollFill"></div></div>
+
+<div class="edge-rail edge-rail--left" aria-hidden="true">
+  <span>WANG ZHAOXIN // PORTFOLIO</span>
+  <i class="edge-rail__dot"></i>
+  <span>GAMEPLAY &amp; SYSTEM</span>
+</div>
+<div class="edge-rail edge-rail--right" aria-hidden="true">
+  <span>2026 // GAME DESIGNER</span>
+  <i class="edge-rail__dot"></i>
+  <span id="railModeText">PRESS [T] TO IGNITE</span>
+</div>
+
+<div class="slash-wipe" id="slashWipe" aria-hidden="true">
+  <div class="slash-wipe__blade slash-wipe__blade--1"></div>
+  <div class="slash-wipe__blade slash-wipe__blade--2"></div>
+  <div class="slash-wipe__blade slash-wipe__blade--3"></div>
+  <div class="slash-wipe__blade slash-wipe__blade--4"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg">COPIED!</span></div>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#main" data-switch-view="main">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+          <polygon points="16,2 30,27 2,27" fill="#00f5d4"/>
+          <polygon points="16,9 25,27 7,27" fill="#ff107a"/>
+          <polygon points="16,17 20,27 12,27" fill="#ffe600"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">王照鑫</span>
+        <span class="brand__sub">GAME DESIGNER // PORTFOLIO</span>
+      </span>
+    </a>
+
+    <nav class="nav-tabs" aria-label="主视图切换">
+      <button class="nav-tab fx-sheen is-active" type="button" data-switch-view="main">
+        <span>求职简历总览</span>
+      </button>
+      <button class="nav-tab fx-sheen" type="button" data-switch-view="notes" data-note="calamity">
+        <span>设计拆解随笔<em class="nav-tab__badge">3</em></span>
+      </button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-theme fx-sheen" type="button" id="btnTheme" title="切换冰封亮调 / 狂炎暗调（快捷键 T）">
+        <span id="themeIcon">🔥</span>
+        <span id="themeText">狂炎模式</span>
+      </button>
+      <button class="btn-print fx-sheen" type="button" id="btnPrint">
+        <span>导出 1 页 PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 视图一：主简历总览 ==================== -->
+<main class="view is-active" id="view-main">
+
+  <!-- 首屏 HERO -->
+  <section class="hero" id="heroStage">
+    <div class="hero__watermark" id="heroWatermark" aria-hidden="true">GAME<br>DESIGNER</div>
+    <div class="hero__slash-bg" aria-hidden="true"></div>
+
+    <div class="hero__geo" aria-hidden="true">
+      <svg class="geo-shard geo-shard--1" data-parallax="18" viewBox="0 0 420 420" fill="none">
+        <polygon class="shard-p1" points="170,0 420,0 420,255"/>
+        <polygon class="shard-p2" points="235,66 420,158 295,365"/>
+        <polygon class="shard-p3" points="122,28 218,112 108,158"/>
+        <polygon class="shard-p4" points="342,292 420,238 420,395"/>
+      </svg>
+      <svg class="geo-shard geo-shard--2" data-parallax="-12" viewBox="0 0 260 260" fill="none">
+        <polygon class="shard-p2" points="0,68 164,260 0,260"/>
+        <polygon class="shard-p3" points="0,148 96,260 0,260"/>
+        <polygon class="shard-p1" points="74,198 136,172 142,240" stroke="#11131a" stroke-width="3"/>
+      </svg>
+      <svg class="trigger-star trigger-star--1" viewBox="0 0 40 40" fill="none">
+        <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffe600" stroke="#11131a" stroke-width="2"/>
+      </svg>
+      <svg class="trigger-star trigger-star--2" viewBox="0 0 40 40" fill="none">
+        <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ff107a" stroke="#11131a" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="container hero__grid">
+      <div>
+        <div class="eyebrow">
+          <i class="eyebrow__dot"></i>
+          <span>2029 届工科本科在读 // 个人简历与作品集</span>
+        </div>
+
+        <div class="hero__title-row">
+          <h1 class="hero__name">王照鑫</h1>
+          <div class="hero__role-stack">
+            <span class="hero__role-pill"><span>目标：游戏策划（玩法 / 系统）</span></span>
+            <span class="hero__role-sub" id="heroSubHint">湘南工科大学 · 电子电气工学 · [T] 切狂炎态</span>
+          </div>
+        </div>
+
+        <p class="hero__lead">
+          工科大二在读，长期做<strong>《阴阳师》斗技实战教学视频</strong>与<strong>跨品类机制拆解</strong>，也喜欢把设计想法亲手做成<strong>可玩网页原型</strong>拿去实际试玩验证。
+        </p>
+
+        <div class="contact-chips">
+          <button class="chip chip--link" type="button" data-copy="+86 18954878505" data-label="电话"><span class="chip__k">TEL</span>+86 18954878505</button>
+          <button class="chip chip--link" type="button" data-copy="1506016922@qq.com" data-label="邮箱"><span class="chip__k">MAIL</span>1506016922@qq.com</button>
+          <span class="chip"><span class="chip__k">BASE</span>日本 · 可寒暑假回国实习</span>
+          <a class="chip chip--link" href="https://space.bilibili.com/27620303" target="_blank" rel="noopener"><span class="chip__k">BILI</span>B站半月冷启动 100→近 2,000 粉</a>
+          <a class="chip chip--link" href="https://github.com/wzx1506016922" target="_blank" rel="noopener"><span class="chip__k">GH</span>github.com/wzx1506016922</a>
+        </div>
+
+        <div class="hero__cta">
+          <a class="btn btn--pink fx-sheen" href="#background"><span>先看学历与核心履历 ↓</span></a>
+          <button class="btn btn--cyan fx-sheen" type="button" data-switch-view="notes" data-note="calamity"><span>读 3 篇设计拆解随笔 →</span></button>
+        </div>
+      </div>
+
+      <!-- 首屏右侧：档案速览面板（按 学历 -> B站 -> 随笔 -> 原型 一眼建立清晰认知） -->
+      <aside class="stage-panel" aria-label="核心档案速览">
+        <div class="stage-panel__hazard" aria-hidden="true"></div>
+        <div class="stage-panel__inner">
+          <div class="stage-panel__head">
+            <span class="stage-panel__label">PROFILE SNAPSHOT // 核心档案速览</span>
+            <span class="stage-panel__pill">2029 届在读</span>
+          </div>
+
+          <a class="dossier-row" href="#background">
+            <div>
+              <div class="dossier-row__k">01 · EDUCATION &amp; MAJOR</div>
+              <div class="dossier-row__v">湘南工科大学 · 电子电气工学科</div>
+              <div class="dossier-row__sub">本科在读（2024.04 - 2029.03）· 日语职场流利 · 擅长算表与逻辑拆解</div>
+            </div>
+            <span class="dossier-go"><span>查看 ↓</span></span>
+          </a>
+
+          <a class="dossier-row dossier-row--pink" href="https://space.bilibili.com/27620303" target="_blank" rel="noopener">
+            <div>
+              <div class="dossier-row__k">02 · VIDEO &amp; GUIDES</div>
+              <div class="dossier-row__v">B站《阴阳师》教学 UP 主（半月 100→近 2,000 粉）</div>
+              <div class="dossier-row__sub">独立选题、写稿、录屏剪辑 · 聚焦斗技体系与式神就业拆解</div>
+            </div>
+            <span class="dossier-go"><span>B站 ↗</span></span>
+          </a>
+
+          <button class="dossier-row dossier-row--cyan" type="button" style="width:100%;text-align:left;color:#ffffff;" data-switch-view="notes" data-note="calamity">
+            <div>
+              <div class="dossier-row__k">03 · DESIGN ESSAYS</div>
+              <div class="dossier-row__v">3 篇游戏设计拆解与跨品类随笔</div>
+              <div class="dossier-row__sub">《泰拉瑞亚：灾厄》·《阴阳师》斗技 · 买断制 vs. 商业化手游</div>
+            </div>
+            <span class="dossier-go"><span>阅读 →</span></span>
+          </button>
+
+          <div class="dossier-demos">
+            <span class="dossier-demos__lbl">04 · 两款自研可玩 Demo：</span>
+            <div class="dossier-demos__btns">
+              <a class="mini-play" href="https://wzx1506016922.github.io/neko-to-kanrinin/" target="_blank" rel="noopener">试玩《猫と管理人》↗</a>
+              <a class="mini-play mini-play--pink" href="https://wzx1506016922.github.io/mingjia/portfolio/" target="_blank" rel="noopener">试玩《命价》↗</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 动感斜切标语带 -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>SHONAN INSTITUTE OF TECHNOLOGY</span><span class="ticker__sep">▲</span>
+      <span class="ticker__hi">电子电气工学本科在读</span><span class="ticker__sep">▲</span>
+      <span>半个多月冷启动 100 → 近 2,000 粉</span><span class="ticker__sep">▲</span>
+      <span class="ticker__yl">《阴阳师》斗技实战教学</span><span class="ticker__sep">▲</span>
+      <span>3 DESIGN ESSAYS</span><span class="ticker__sep">▲</span>
+      <span class="ticker__hi">跨品类系统与商业化拆解</span><span class="ticker__sep">▲</span>
+      <span class="ticker__yl">2 PLAYABLE PROTOTYPES</span><span class="ticker__sep">▲</span>
+      <!-- 无缝循环复制 -->
+      <span>SHONAN INSTITUTE OF TECHNOLOGY</span><span class="ticker__sep">▲</span>
+      <span class="ticker__hi">电子电气工学本科在读</span><span class="ticker__sep">▲</span>
+      <span>半个多月冷启动 100 → 近 2,000 粉</span><span class="ticker__sep">▲</span>
+      <span class="ticker__yl">《阴阳师》斗技实战教学</span><span class="ticker__sep">▲</span>
+      <span>3 DESIGN ESSAYS</span><span class="ticker__sep">▲</span>
+      <span class="ticker__hi">跨品类系统与商业化拆解</span><span class="ticker__sep">▲</span>
+      <span class="ticker__yl">2 PLAYABLE PROTOTYPES</span><span class="ticker__sep">▲</span>
+    </div>
+  </div>
+
+  <!-- ================= 01. 教育背景、实践与技能 ================= -->
+  <section class="section" id="background">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="sec-head__left">
+          <span class="sec-num"><span>01</span></span>
+          <h2 class="sec-title">教育背景、实践与技能</h2>
+        </div>
+        <p class="sec-sub">工科本科在读 · 全日语职场实践 · 可寒暑假回国实习</p>
+      </div>
+
+      <!-- 求职目标条（通用版，便于投递多家游戏公司；如需针对单家公司定制可直接修改此处） -->
+      <div class="target-bar" data-reveal>
+        <span class="target-bar__badge"><span>TARGET // 求职意向</span></span>
+        <div class="target-bar__items">
+          <span class="target-bar__item"><span class="target-bar__k">岗位</span>游戏策划（玩法策划 / 系统策划）</span>
+          <span class="target-bar__sep">//</span>
+          <span class="target-bar__item"><span class="target-bar__k">时间</span>可寒暑假回国实习</span>
+          <span class="target-bar__sep">//</span>
+          <span class="target-bar__item"><span class="target-bar__k">方向</span>关注玩法机制、系统规则与长线数值生态</span>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <article class="info-box info-box--edu" data-reveal>
+          <div class="info-box__head">
+            <h3>教育背景</h3>
+            <span class="info-box__time">2024.04 - 2029.03（预计）</span>
+          </div>
+          <p class="info-box__sub">湘南工科大学（日本）<br>电子电气工学科 · 本科在读</p>
+          <div class="edu-badges">
+            <span class="skill-pill skill-pill--hi">微积分与概率基础</span>
+            <span class="skill-pill">电路与系统</span>
+            <span class="skill-pill">基础编程</span>
+          </div>
+          <p>工科训练带来了扎实的数据敏感度与逻辑拆解习惯，平时分析游戏数值、梳理系统规则框架都能直接用上。</p>
+        </article>
+
+        <article class="info-box info-box--work" data-reveal>
+          <div class="info-box__head">
+            <h3>职场实践</h3>
+            <span class="info-box__time">2025.04 - 至今</span>
+          </div>
+          <p class="info-box__sub">日本寿司郎（スシロー）· 兼职店员</p>
+          <div class="edu-badges">
+            <span class="skill-pill skill-pill--cyan">全日语职场环境</span>
+            <span class="skill-pill">高峰期团队协作</span>
+          </div>
+          <p>周末及晚高峰在全日语环境下配合后厨与前厅完成出餐、点单和高峰期周转，锻炼了高压节奏下的团队配合与日语现场沟通能力。</p>
+        </article>
+
+        <article class="info-box info-box--skill" data-reveal>
+          <div class="info-box__head">
+            <h3>专业技能与语言</h3>
+            <span class="info-box__time">LOADOUT</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill skill-pill--hi">Excel / Sheets 算表</span>
+            <span class="skill-pill skill-pill--hi">独立文案与视频剪辑</span>
+            <span class="skill-pill">AI 辅助原型搭建</span>
+            <span class="skill-pill">中文（母语）</span>
+            <span class="skill-pill">日语（职场流利）</span>
+            <span class="skill-pill">英语（文档可读）</span>
+          </div>
+          <p>长期体验《阴阳师》《泰拉瑞亚》大型模组、《以撒的结合》《节奏天国》及《鸣潮》《星铁》《碧蓝航线》等二游产品，习惯把游戏爽点拆成规则和数字来复盘。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02. 游戏攻略与视频创作 ================= -->
+  <section class="section section--tight" id="creator">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="sec-head__left">
+          <span class="sec-num sec-num--yellow"><span>02</span></span>
+          <h2 class="sec-title">游戏攻略与视频创作</h2>
+        </div>
+        <p class="sec-sub">独立选题 · 文案 · 录屏 · 剪辑 · 持续面向真实玩家输出</p>
+      </div>
+
+      <div class="creator-banner" data-reveal>
+        <div class="creator-stat">
+          <div>
+            <div class="creator-stat__num">~2,000</div>
+            <div class="creator-stat__lbl">半月由约100粉涨至</div>
+          </div>
+        </div>
+        <div class="creator-info">
+          <h3>B站《阴阳师》攻略与实战教学 UP 主</h3>
+          <p>
+            几乎从 0 到 1 起号——原有账号仅约 100 粉丝，切入《阴阳师》这类成熟长线游戏的垂直斗技赛道后，仅用半个多月自然涨至近 2,000 粉。持续输出式神定位解析、斗技阵容克制与高分段实战教学视频，从选题、写稿、实机录制到后期剪辑全部独立完成；分析不光停留在纸面倍率，习惯结合鬼火循环、机制联动与当前环境验证实际出场率，并持续跟进版本改版（如月读改版、防先手体系迭代等）反推官方的平衡意图。
+          </p>
+          <div class="creator-tags">
+            <span class="creator-tag">式神定位解析</span>
+            <span class="creator-tag">高分段斗技实战教学</span>
+            <span class="creator-tag">阵容克制与 BP 思路</span>
+            <span class="creator-tag">版本改版追踪复盘</span>
+          </div>
+        </div>
+        <a class="btn btn--cyan btn--sm fx-sheen" href="https://space.bilibili.com/27620303" target="_blank" rel="noopener"><span>访问 B站主页 ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03. 游戏设计拆解与跨品类观察 ================= -->
+  <section class="section section--tight" id="notes-summary">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="sec-head__left">
+          <span class="sec-num sec-num--cyan"><span>03</span></span>
+          <h2 class="sec-title">游戏设计拆解与跨品类观察</h2>
+        </div>
+        <button class="btn btn--white btn--sm fx-sheen" type="button" data-switch-view="notes" data-note="calamity"><span>打开完整随笔集（3 篇）→</span></button>
+      </div>
+
+      <div class="notes-preview">
+        <article class="note-card" data-reveal>
+          <div class="note-card__ribbon"></div>
+          <div class="note-card__inner">
+            <div>
+              <div class="note-card__top">
+                <span class="note-card__idx"><span>NOTE 01</span></span>
+                <span class="note-card__cat">单机 Boss 与商业化启示</span>
+              </div>
+              <h3 class="note-card__title">《泰拉瑞亚：灾厄》——高难 Boss 为什么让人上头，以及为什么特效比数值好卖</h3>
+              <p class="note-card__excerpt">
+                分析类《东方》前摇背板与转阶段 BGM 情绪拉升，拆解同时照顾强度党、外观党、剧情党的奖励闭环，并从合成树形态质变延伸出“低价卖差异化特效优于卖数值”的商业化判断。
+              </p>
+            </div>
+            <div class="note-card__foot">
+              <span class="note-card__cat">约 450 字</span>
+              <button class="note-card__read" type="button" data-switch-view="notes" data-note="calamity"><span>阅读全文 →</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="note-card note-card--cyan" data-reveal>
+          <div class="note-card__ribbon"></div>
+          <div class="note-card__inner">
+            <div>
+              <div class="note-card__top">
+                <span class="note-card__idx"><span>NOTE 02</span></span>
+                <span class="note-card__cat">长线 PvP 资源、概率与 BP</span>
+              </div>
+              <h3 class="note-card__title">《阴阳师》斗技笔记——鬼火博弈、概率改版与我的翻牌逻辑</h3>
+              <p class="note-card__excerpt">
+                拆解共享鬼火条的“主动留火 vs. 放技能”风险博弈、防先手“挖土”的限制性反制、月读按血量动态控概率改版、SP 座敷 1% 隔离命中抵抗，以及“2+3 / 3+2”模块化翻牌思路。
+              </p>
+            </div>
+            <div class="note-card__foot">
+              <span class="note-card__cat">约 680 字 · 附 B站主页</span>
+              <button class="note-card__read" type="button" data-switch-view="notes" data-note="onmyoji"><span>阅读全文 →</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="note-card note-card--yellow" data-reveal>
+          <div class="note-card__ribbon"></div>
+          <div class="note-card__inner">
+            <div>
+              <div class="note-card__top">
+                <span class="note-card__idx"><span>NOTE 03</span></span>
+                <span class="note-card__cat">买断制 vs. 商业化手游</span>
+              </div>
+              <h3 class="note-card__title">跨品类对比：商业模式是怎么决定“留存方式”和“操作门槛”的？</h3>
+              <p class="note-card__excerpt">
+                对比《动森》轻社交放松留存与二游强度攀比；拿《怪猎》太刀“登龙”和《街霸》硬门槛对比二游“弱保软”；结合《鬼泣》《完美音浪》《LOL》思考动态连击演出的无痛付费点。
+              </p>
+            </div>
+            <div class="note-card__foot">
+              <span class="note-card__cat">约 620 字 · 含以撒观察</span>
+              <button class="note-card__read" type="button" data-switch-view="notes" data-note="cross"><span>阅读全文 →</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04. 独立游戏原型经历 ================= -->
+  <section class="section section--tight" id="prototypes">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="sec-head__left">
+          <span class="sec-num sec-num--ink"><span>04</span></span>
+          <h2 class="sec-title">独立游戏原型经历</h2>
+        </div>
+        <p class="sec-sub">动手验证设计思路的实机 Demo · 完整开发复盘见各自项目页</p>
+      </div>
+
+      <div class="proto-list">
+        <!-- 项目 1：猫と管理人 -->
+        <article class="proto-card proto-card--cyan" data-reveal>
+          <div class="proto-card__bar--cyan" aria-hidden="true"></div>
+          <div class="proto-card__body">
+            <div>
+              <div class="proto-tags">
+                <span class="ptag ptag--cyan"><span>玩法 / 节奏原型</span></span>
+                <span class="ptag"><span>2026.11</span></span>
+              </div>
+              <h3 class="proto-title">《猫と管理人》—— 听觉交互节奏小游戏</h3>
+              <p class="proto-role">独立负责玩法规则、关卡节奏与音效反馈构思，AI 辅助写代码落地</p>
+
+              <ul class="proto-points">
+                <li><strong>视觉锚点与无文字引导：</strong>受《节奏天国》和在日租房偷养猫经历启发，借鉴《节奏天国》高尔夫球关的直觉引导，将“猫”设为画面视觉锚点并删去“门铃关”文字提示，让玩家依赖音效和画面动静自然形成交互条件反射。</li>
+                <li><strong>教学与氛围取舍：</strong>没靠简单放宽判定降门槛，而是拆出独立教学谱面并取消中途 Game Over 保证完整预览整关；在“管理员上楼”段落刻意做演出留白，靠脚步声与停顿拉起紧张感。</li>
+                <li><strong>小范围试玩回滚：</strong>找身边的零音游经验者与游戏行业从业者实际试玩，根据“复杂房间底图分散视线、提示反馈偏弱”的真实体验，果断回滚底图，把画面重心收回到核心提示上。</li>
+              </ul>
+            </div>
+
+            <div class="proto-actions">
+              <a class="btn btn--cyan btn--sm fx-sheen" href="https://wzx1506016922.github.io/neko-to-kanrinin/" target="_blank" rel="noopener"><span>进入试玩与项目页 ↗</span></a>
+              <a class="btn btn--white btn--sm fx-sheen" href="https://github.com/wzx1506016922/neko-to-kanrinin" target="_blank" rel="noopener"><span>GitHub 源码</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 项目 2：命价 -->
+        <article class="proto-card proto-card--pink" data-reveal>
+          <div class="proto-card__bar--pink" aria-hidden="true"></div>
+          <div class="proto-card__body">
+            <div>
+              <div class="proto-tags">
+                <span class="ptag ptag--pink"><span>系统 / 数值原型</span></span>
+                <span class="ptag"><span>2026.10</span></span>
+              </div>
+              <h3 class="proto-title">《命价》—— 留学打工题材生存模拟原型</h3>
+              <p class="proto-role">独立负责五维规则框架、数值手感调试与实拍事件卡，AI 辅助实现</p>
+
+              <ul class="proto-points">
+                <li><strong>五维资源牵制循环：</strong>取材于在日留学打工和代购的真实压力，设现金、体力、尊严、时间、生命五项互相牵制的数值，把排班、代购抽成与日常消耗做成“挣钱还是保状态”的取舍博弈。</li>
+                <li><strong>多轮参数对比与手感调试：</strong>在原型调试中反复对比过于绝望（10%）和毫无压力（50%）的抽成设定，最终将核心抽成定在 25% 左右保持“压抑但有解”的游玩体感；同步修正事件触发概率偏差并补齐结局倾向线索。</li>
+                <li><strong>实拍素材做氛围：</strong>为贴合偏压抑的日系写实调性，直接实拍现实生活物件（如除臭盒 E01 等）制作事件卡牌，提升画面辨识度与代入感。</li>
+              </ul>
+            </div>
+
+            <div class="proto-actions">
+              <a class="btn btn--pink btn--sm fx-sheen" href="https://wzx1506016922.github.io/mingjia/portfolio/" target="_blank" rel="noopener"><span>进入试玩与项目页 ↗</span></a>
+              <a class="btn btn--white btn--sm fx-sheen" href="https://github.com/wzx1506016922/mingjia" target="_blank" rel="noopener"><span>GitHub 源码</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 视图二：游戏设计拆解随笔集 ==================== -->
+<section class="view" id="view-notes" aria-label="游戏设计拆解随笔集">
+  <div class="notes-hero">
+    <div class="container notes-hero__inner">
+      <div>
+        <div class="eyebrow" style="box-shadow:4px 4px 0 #ff107a;background:#ffe600;color:#09050f;border-color:#09050f;">
+          <span>DESIGN NOTES // 3 ESSAYS</span>
+        </div>
+        <h1>游戏设计拆解随笔集</h1>
+        <p>从平时玩得最熟的单机模组、长线 PvP 和跨品类体验里挑出来的三个切面，尽量说人话、讲具体机制和实际体感。</p>
+      </div>
+      <button class="btn btn--white btn--sm fx-sheen" type="button" data-switch-view="main"><span>← 返回主简历总览</span></button>
+    </div>
+  </div>
+
+  <div class="container notes-layout">
+    <aside class="notes-sidebar" aria-label="随笔目录">
+      <button class="note-nav-btn is-active" type="button" data-select-note="calamity">
+        <span class="note-nav-btn__k">NOTE 01 · 单机与商业化</span>
+        <span class="note-nav-btn__t">《泰拉瑞亚：灾厄》高难 Boss 与特效商业化</span>
+      </button>
+      <button class="note-nav-btn" type="button" data-select-note="onmyoji">
+        <span class="note-nav-btn__k">NOTE 02 · 长线 PvP 系统</span>
+        <span class="note-nav-btn__t">《阴阳师》鬼火博弈、概率改版与翻牌逻辑</span>
+      </button>
+      <button class="note-nav-btn" type="button" data-select-note="cross">
+        <span class="note-nav-btn__k">NOTE 03 · 跨品类对比</span>
+        <span class="note-nav-btn__t">商业模式如何影响留存与操作门槛</span>
+      </button>
+      <button class="note-sidebar-back" type="button" data-switch-view="main">← 回到主简历页</button>
+    </aside>
+
+    <div>
+      <!-- 随笔一 -->
+      <article class="article-sheet is-active" id="note-calamity">
+        <div class="article-sheet__meta">
+          <span class="ptag ptag--pink"><span>NOTE 01</span></span>
+          <span class="ptag"><span>单机 Boss 节奏</span></span>
+          <span class="ptag ptag--yellow"><span>商业化启示</span></span>
+        </div>
+        <h2>《泰拉瑞亚：灾厄》——高难 Boss 为什么让人上头，以及为什么特效比数值好卖</h2>
+        <div class="article-body">
+          <p>
+            玩《灾厄》的高难 Boss，体感其实很像在打《东方》：表面看弹幕满天飞，打熟了就会发现它很讲规矩——每个前摇对应什么招、切阶段后会出什么弹幕，都是能记、能躲的。再加上切阶段时 BGM 突然变燃，音乐一下把情绪顶起来，就算死了很多次，玩家也觉得“下一把肯定能过”，而不是被机制恶心到了。
+          </p>
+          <h3>打完一个 Boss，同时照顾到三类人</h3>
+          <p>它厉害的地方还在于，单次击败 Boss 给出的正反馈同时命中了三种不同的玩家诉求：</p>
+          <ul>
+            <li><strong>强度党：</strong>拿到更高阶的装备和 Build 质变，实打实变强；</li>
+            <li><strong>外观党：</strong>新武器不只是数字变大，攻击特效和出招形态也会变帅；</li>
+            <li><strong>剧情党：</strong>打完 Boss 会掉对应背景文本，能顺着拼凑整个世界观。</li>
+          </ul>
+          <h3>从合成树质变看网游商业化</h3>
+          <p>
+            顺着《灾厄》的合成树往下想，其实能看出很多网游商业化的门道。如果一款游戏想靠“低价直接卖强力数值”去拉流水，虽然会有人买单，但很容易把游戏里的经济和交易性搞崩；反过来，把数值成长老老实实留在玩法里，<strong>拿低一点的价格去卖差异化的技能特效、攻击形态外观</strong>，既不容易破坏平衡，又能抓住玩家“想跟别人不一样”的消费心理，反而更安全、更好卖。
+          </p>
+        </div>
+      </article>
+
+      <!-- 随笔二 -->
+      <article class="article-sheet" id="note-onmyoji">
+        <div class="article-sheet__meta">
+          <span class="ptag ptag--cyan"><span>NOTE 02</span></span>
+          <span class="ptag"><span>鬼火经济</span></span>
+          <span class="ptag"><span>概率改版</span></span>
+          <span class="ptag ptag--yellow"><span>BP 博弈</span></span>
+        </div>
+        <h2>《阴阳师》斗技笔记——鬼火博弈、概率改版与我的翻牌逻辑</h2>
+        <div class="article-body">
+          <p>玩斗技时间长了，很多规则容易当成常识，但拆开看，有三个点我觉得设计得挺有意思：</p>
+
+          <h3>1. 鬼火条：为什么比“开局放大、后面等 CD”更有意思？</h3>
+          <p>
+            很多回合制游戏是开局把大招全交完，后面进入平 A 等 CD 的疲软期。《阴阳师》把全队技能绑在一条共用的鬼火条上，不光要算自己怎么产火、行动几次滚一次火，还得提防对面靠御魂或式神把你的火扣掉。这就逼着玩家做风险取舍：有时候明明够火放技能，但为了防对面扣火把下回合节奏打断，只能主动普攻留火。靠算准鬼火节奏把练度比自己高的对手按下去，这种“以下克上”的感觉比纯拼面板好玩得多。
+          </p>
+
+          <h3>2. 怎么防环境一家独大，又怎么治“纯看脸”？</h3>
+          <ul>
+            <li><strong>防先手断档：</strong>以前高分段纯先手“挖土”太强时，官方出反制新式神并没有简单粗暴地把先手一刀拍死，而是做成“用来反打挖土很强，塞进先手队也能上，但条件更苛刻、效果打折”。既压住了极端体系，又没把老玩家的练度直接作废。</li>
+            <li><strong>月读改版（把纯赌脸改成可博弈）：</strong>月读最早是召唤物固定 70% 概率挡敌方单体技能和效果。这在实战里很畸形——它全身亮点就在这，30% 没触发就等于白亏鬼火上了张废卡。后来改成按召唤物血量算（血量在 90% 以上稳触发，每掉 30% 血量降低 10% 概率），整个式神就活了：刚放出来时非常稳，之后双方可以围绕“压它血线还是保它血线”去打，而不是干瞪眼赌运气。</li>
+            <li><strong>极端机制隔离命中 / 抵抗：</strong>像 SP 座敷童子大招 1% 概率让对面全体变蛋两回合且不可驱散，这种足以直接改写对局的效果，就必须跟常规的“效果命中/抵抗”彻底隔开——不然玩家堆极限命中就会变成毒瘤，吃抵抗又会毁掉低概率翻盘的爽感。</li>
+          </ul>
+
+          <h3>3. 翻牌（BP）：为什么我宁愿打“2+3 / 3+2”，不背死板思维导图？</h3>
+          <p>
+            网上很多博主会给一套“对面出 A+B，你就必出 C+D”的思维导图，但实战里高分段最怕按图索骥——对面只要一变阵就容易被打懵。我自己更习惯走<strong>“2+3”或“3+2”</strong>的思路：前两三手先出通用、能保体系下限的牌，尽量少暴露真实意图，把真正用来反制的牌留到最后两手看菜下碟。反推到策划视角，一套好玩的 PvP 翻牌规则，就得给玩家留出这种能藏牌、能摇摆的缓冲空间，不然开打前就变成盲猜石头剪刀布了。
+          </p>
+
+          <div class="article-callout">
+            <strong>视频实战延伸：</strong>我也在 B 站持续更新《阴阳师》式神定位拆解与斗技教学视频（从约 100 粉冷启动，半个多月自然涨至近 2,000 粉），欢迎直接查看：
+            <a href="https://space.bilibili.com/27620303" target="_blank" rel="noopener">space.bilibili.com/27620303 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 随笔三 -->
+      <article class="article-sheet" id="note-cross">
+        <div class="article-sheet__meta">
+          <span class="ptag ptag--yellow"><span>NOTE 03</span></span>
+          <span class="ptag"><span>留存逻辑</span></span>
+          <span class="ptag"><span>操作门槛</span></span>
+          <span class="ptag ptag--pink"><span>无痛付费点</span></span>
+        </div>
+        <h2>跨品类对比：商业模式是怎么决定“留存方式”和“操作门槛”的？</h2>
+        <div class="article-body">
+          <p>
+            平时玩完商业化二游，再去碰任天堂和卡普空的买断制单机，经常会有一种很强烈的割裂感。琢磨了一下，其实很多体验差异的源头，就在于<strong>有没有内置付费</strong>。
+          </p>
+
+          <h3>1. 留存逻辑：《动森》的“轻社交放松” vs. 二游的“强度与比较”</h3>
+          <p>
+            商业化手游的品质很重要，但游戏质量往往更像“敲门砖”，决定玩家愿不愿意点进来；真正把人长期留住、让人每天上线打卡的，很多时候是更帅更强的新角色、排行榜、公会或社区里无形的攀比和进度焦虑。
+          </p>
+          <p>
+            《动森》完全没有内置付费，也不催你氪金，它把社区做得很轻——没有排行榜内卷，更像一种“哎呀你也在玩这个”的慢节奏交友。因为不靠强度焦虑逼玩家上线，它只能老老实实靠内容本身和“玩完心态变轻松”的情绪价值去留人。两种模式谈不上谁绝对高级，但对比着看，能很清楚地分辨哪些设计是在“服务玩家情绪”，哪些是在“推着玩家消费”。
+          </p>
+
+          <h3>2. 操作门槛：为什么《怪猎 / 街霸》敢做“硬门槛”，而二游大多偏“弱保软”？</h3>
+          <p>
+            很多二游动作系统做得比较宽容（俗称“弱保软”），玩家瞎按也能打出很帅的连招，是因为商业化游戏有一条很明确的“氪金 / 养成 = 变强”的路径，不能用太高的操作门槛把付费意愿强的轻度玩家劝退。
+          </p>
+          <p>
+            但像《怪猎》这种动作笨重、出招不能随便取消的游戏，或者《街霸》这种操作不能“脏”的格斗游戏，它没有卖数值这条路。如果把门槛降太低，老玩家打着没意思，新手前期爽完也很快会因为没目标感而流失。所以它必须把操作门槛立起来，再用极强的操作反馈托住玩家——就像《怪猎》太刀的“登龙”：辛辛苦苦开到红刃，抓准怪物破绽冒险起跳，最后落刀那一串延迟炸开的伤害和音效，爽的根本不只是装备面板，而是让玩家真切觉得<strong>“这波操作是我自己打出来的”</strong>。
+          </p>
+
+          <h3>3. 商业化借用：把单机的“帅气反馈”做成无痛付费点</h3>
+          <p>
+            《鬼泣》的连击评分机制，还有《完美音浪（Hi-Fi Rush）》那种踩着节奏打架、Combo 拉高后全屏冒动感特效且 BGM 越打越燃的设计，本质上都在奖励玩家“打得帅”。
+          </p>
+          <p>
+            我觉得这套逻辑特别适合平移到商业化网游里做<strong>低争议付费点</strong>——就像《英雄联盟》里有些皮肤会在多杀、连杀或高光操作时触发全屏氛围变化或专属特效一样。与其卖破坏平衡的数值，不如把这种“随着操作表现升级的动态特效和音乐反馈”做成皮肤或局内演出卖点，既能调动玩家的炫耀和成就感，又不伤底层平衡。
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 王照鑫 · 游戏策划作品集（玩法 / 系统方向）</span>
+    <span>快捷键：<kbd class="kbd">1</kbd>主简历 <kbd class="kbd">2</kbd>随笔集 <kbd class="kbd">T</kbd>切换狂炎/冰封态</span>
+  </div>
+</footer>
+
+<!-- ==================== 专用 1 页 A4 打印层（同步采用 学历 -> 创作 -> 拆解 -> 原型 顺序） ==================== -->
+<section class="print-sheet" aria-label="A4打印版简历">
+  <div class="ps-header">
+    <h1 class="ps-name">王照鑫</h1>
+    <div class="ps-role">目标：游戏策划（玩法策划 / 系统策划） ｜ 可寒暑假回国实习</div>
+  </div>
+  <div class="ps-meta">电话：+86 18954878505 ｜ 邮箱：1506016922@qq.com ｜ 所在地：日本（可寒暑假回国实习）</div>
+  <div class="ps-links">
+    <strong>攻略与代码主页：</strong>B站：https://space.bilibili.com/27620303（半月从约 100 涨至近 2,000 粉） ｜ GitHub：https://github.com/wzx1506016922 ｜ 附：游戏拆解随笔集（3 篇）<br>
+    <strong>自研原型在线试玩：</strong>《猫と管理人》https://wzx1506016922.github.io/neko-to-kanrinin/ ｜ 《命价》https://wzx1506016922.github.io/mingjia/portfolio/
+  </div>
+
+  <div class="ps-sec">
+    <h2>一、教育背景、实践与技能</h2>
+    <ul class="ps-list">
+      <li><strong>求职目标：</strong>游戏策划（玩法策划 / 系统策划）实习，可寒暑假回国到岗；重点关注玩法机制、系统规则与长线数值生态。</li>
+    </ul>
+    <div class="ps-item-head">
+      <span>湘南工科大学（日本）｜ 电子电气工学科 ｜ 本科在读</span>
+      <span>2024.04 - 2029.03（预计）</span>
+    </div>
+    <ul class="ps-list">
+      <li><strong>课程基础：</strong>主修微积分、概率基础、电路与系统、基础编程，工科训练对拆解游戏数值、梳理系统规则帮助直接。</li>
+    </ul>
+    <div class="ps-item-head">
+      <span>日本寿司郎（スシロー）｜ 兼职店员</span>
+      <span>2025.04 - 至今</span>
+    </div>
+    <ul class="ps-list">
+      <li><strong>职场实践：</strong>周末及晚高峰在全日语环境下配合后厨与前厅完成出餐、点单和高峰期周转，锻炼了高压节奏下的团队配合与日语现场沟通能力。</li>
+      <li><strong>技能与语言：</strong>熟练用 Excel / Google Sheets 整理数据和算表；具备独立文案策划与视频剪辑能力，会借助 AI 将设计构思落地为可玩前端原型；中文母语，日语可在职场顺畅沟通，英语可读技术与设计文档。</li>
+    </ul>
+  </div>
+
+  <div class="ps-sec">
+    <h2>二、游戏攻略与视频创作</h2>
+    <div class="ps-item-head">
+      <span>B站《阴阳师》攻略与实战教学 UP 主 ｜ 独立选题、写稿、录屏与剪辑（space.bilibili.com/27620303）</span>
+      <span>半月 100→近 2,000 粉</span>
+    </div>
+    <ul class="ps-list">
+      <li><strong>从 0 到 1 冷启动与全流程产出：</strong>原有账号仅约 100 粉丝，切入《阴阳师》成熟长线游戏的垂直斗技赛道后，仅用半个多月自然涨至近 2,000 粉；持续输出式神定位解析、阵容克制与高分段实战教学视频，选题、写稿、录屏与剪辑全程独立完成。</li>
+      <li><strong>机制验证习惯：</strong>分析不光停留在纸面倍率，习惯结合鬼火循环、式神机制联动和当前斗技环境验证实际出场率，并长期跟进版本改版（如月读改版、防先手体系迭代）反推官方的平衡意图。</li>
+    </ul>
+  </div>
+
+  <div class="ps-sec">
+    <h2>三、游戏设计拆解与跨品类观察（完整内容见个人网页《游戏设计拆解随笔集》）</h2>
+    <ul class="ps-list">
+      <li><strong>《阴阳师》斗技系统拆解（资源、概率与 BP）：</strong>围绕全队共用鬼火条的“主动留火 vs. 放技能”风险博弈、防纯先手“挖土”的限制性反制新式神，以及月读改版（从固定 70% 纯赌脸改为按血量动态控概率）、SP 座敷 1% 极端机制隔离命中/抵抗做过专题拆解；实战采用“2+3 / 3+2”模块化翻牌，总结出战前 BP 藏牌与摇摆位设计逻辑。</li>
+      <li><strong>《泰拉瑞亚：灾厄》高难 Boss 与商业化思考：</strong>分析高难 Boss 类《东方》的前摇背板规律与转阶段 BGM 情绪拉升，拆解单次击杀同时照顾强度党（装备质变）、外观党（特效升级）、剧情党（世界观文本）的奖励闭环；由装备合成树形态质变延伸出“把数值成长留在玩法内，低价卖差异化技能特效和外观更不伤平衡”的商业化判断。</li>
+      <li><strong>买断制 vs. 商业化手游跨品类对比：</strong>对比《动森》轻社交放松留存与二游（《鸣潮》《星铁》《碧蓝航线》等）强度及社交攀比驱动的差异；拆解《怪猎》太刀“登龙”与《街霸》硬门槛下的操作成就感，对比二游“弱保软”成因；结合《鬼泣》《完美音浪》《英雄联盟》提出将随操作升级的动态特效和音乐反馈做成无痛付费点的思路（另长期体验《以撒的结合》词条联动与卖血博弈）。</li>
+    </ul>
+  </div>
+
+  <div class="ps-sec">
+    <h2>四、独立游戏原型经历</h2>
+    <div class="ps-item-head">
+      <span>《猫と管理人》—— 听觉交互节奏小游戏 ｜ 独立设计（玩法 / 关卡 / 音效节奏），AI 辅助写代码</span>
+      <span>2026.11</span>
+    </div>
+    <div class="ps-item-url">试玩页：https://wzx1506016922.github.io/neko-to-kanrinin/ ｜ 源码：https://github.com/wzx1506016922/neko-to-kanrinin</div>
+    <ul class="ps-list">
+      <li><strong>视觉锚点与节奏设计：</strong>受《节奏天国》和在日租房偷养猫经历启发，借鉴《节奏天国》高尔夫球关将“猫”设为视觉锚点并删去“门铃关”文字提示，引导玩家依赖音效与画面直觉交互；拆出独立教学谱面并取消中途 Game Over 保证完整体验，在“管理员上楼”处做演出留白拉起紧张感。</li>
+      <li><strong>小范围试玩迭代：</strong>找身边的零音游经验者与游戏行业从业者实际试玩，针对复杂房间底图分散视线、按键反馈偏弱的反馈直接回滚底图，把视觉重心收回到核心提示上。</li>
+    </ul>
+
+    <div class="ps-item-head">
+      <span>《命价》—— 留学打工题材生存模拟原型 ｜ 独立设计（系统规则 / 数值 / 实拍事件卡），AI 辅助实现</span>
+      <span>2026.10</span>
+    </div>
+    <div class="ps-item-url">试玩页：https://wzx1506016922.github.io/mingjia/portfolio/ ｜ 源码：https://github.com/wzx1506016922/mingjia</div>
+    <ul class="ps-list">
+      <li><strong>系统规则与数值调试：</strong>取材于在日留学打工和代购压力，搭建现金、体力、尊严、时间、生命五维互相牵制的取舍循环；在原型调试中对比 10% / 50% 极端抽成设定，最终将核心抽成定在 25% 左右保持“压抑但有解”的手感，并修正事件概率偏差、补齐结局倾向线索。</li>
+      <li><strong>实拍素材做氛围：</strong>直接实拍现实生活物件（如除臭盒 E01 等）制作事件卡牌，强化偏压抑的日系写实调性与代入感。</li>
+    </ul>
+  </div>
+</section>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
